@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SynergySpace - Working Better Together</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="logo-icon">🏢</span>
+                <span class="logo-text">SynergySpace</span>
+                <span class="course-tag">CSC309</span>
+            </div>
+
+            <nav class="nav-links" id="navLinks" style="display: none;">
+                <button class="nav-btn active" data-tab="spacesTab">Browse Spaces</button>
+                <button class="nav-btn" data-tab="networkTab">My Co-Workers (Network)</button>
+                <button class="nav-btn" data-tab="recommendationsTab">Recommendations</button>
+                <button class="nav-btn" data-tab="ownerTab">Owner Dashboard</button>
+                <button class="nav-btn" data-tab="profileTab">My Profile</button>
+            </nav>
+
+            <div class="auth-status" id="authStatus">
+                <!-- Injected via app.js (Logged in user info or Login button) -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container">
+
+        <!-- Notification Message Banner -->
+        <div id="alertBox" class="alert-box hidden"></div>
+
+        <!-- ============================================================= -->
+        <!-- TAB 0: AUTHENTICATION (Login / Register Modal or Screen)      -->
+        <!-- ============================================================= -->
+        <section id="authSection" class="auth-section card">
+            <div class="auth-tabs">
+                <button id="showLoginBtn" class="tab-btn active">Sign In</button>
+                <button id="showRegisterBtn" class="tab-btn">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="form">
+                <h3>Welcome Back to SynergySpace</h3>
+                <p class="subtitle">Sign in to manage your spaces, leases, and co-worker connections.</p>
+                
+                <div class="form-group">
+                    <label for="loginUsername">Username:</label>
+                    <input type="text" id="loginUsername" placeholder="e.g. bob_dev" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Sign In</button>
+
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="form hidden">
+                <h3>Create a SynergySpace Account</h3>
+                <p class="subtitle">Join as a Space Owner, Tenant, or both!</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regName">Full Name:</label>
+                        <input type="text" id="regName" placeholder="e.g. Alex Smith" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regUsername">Username:</label>
+                        <input type="text" id="regUsername" placeholder="e.g. alex_smith" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regEmail">Email Address:</label>
+                        <input type="email" id="regEmail" placeholder="demo@example.org" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password:</label>
+                        <input type="password" id="regPassword" placeholder="Create a password" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regRole">Primary Role:</label>
+                    <select id="regRole">
+                        <option value="tenant">Tenant (Looking to lease workspace & collaborate)</option>
+                        <option value="owner">Owner (Listing coworking spaces)</option>
+                        <option value="both">Both (Owner & Tenant)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="regSkills">Professional Skills (comma separated):</label>
+                    <input type="text" id="regSkills" placeholder="e.g. JavaScript, Python, UI/UX Design, Marketing">
+                </div>
+
+                <div class="form-group">
+                    <label for="regProjects">Projects Interested In:</label>
+                    <input type="text" id="regProjects" placeholder="e.g. Building an AI productivity app">
+                </div>
+
+                <div class="form-group">
+                    <label for="regBio">Short Bio:</label>
+                    <textarea id="regBio" rows="2" placeholder="Tell other coworkers a little bit about yourself..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 1: BROWSE SPACES (Tenant Interaction)                    -->
+        <!-- ============================================================= -->
+        <section id="spacesTab" class="tab-content">
+            <div class="section-header">
+                <div>
+                    <h2>Available Coworking Spaces</h2>
+                    <p class="subtitle">Find a desk, meet like-minded professionals, and start collaborating.</p>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="spaceSearchInput" placeholder="🔍 Search spaces by name or location...">
+                </div>
+            </div>
+
+            <!-- Spaces List Grid -->
+            <div id="spacesGrid" class="cards-grid">
+                <!-- Injected via app.js -->
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 2: IMPLICIT SOCIAL NETWORKING                            -->
+        <!-- ============================================================= -->
+        <section id="networkTab" class="tab-content">
+            <div class="network-banner card info-banner">
+                <div class="banner-icon">🤝</div>
+                <div>
+                    <h3>Implicit Social Networking</h3>
+                    <p>In SynergySpace, anyone who is sharing the <strong>same coworking space at the same time</strong> is automatically considered your <strong>friend and collaborator</strong>! Here are your current peers working in your shared spaces:</p>
+                </div>
+            </div>
+
+            <!-- Co-Workers Grid -->
+            <div id="coworkersContainer">
+                <!-- Injected via app.js -->
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 3: RECOMMENDATIONS (Reputation System)                    -->
+        <!-- ============================================================= -->
+        <section id="recommendationsTab" class="tab-content">
+            <div class="section-header">
+                <div>
+                    <h2>Smart Recommendations</h2>
+                    <p class="subtitle">Powered by our community reputation scores and peer reviews.</p>
+                </div>
+            </div>
+
+            <div class="recommendations-container">
+                <!-- Top Rated Spaces -->
+                <div class="recom-column card">
+                    <div class="recom-header">
+                        <span class="icon">🏆</span>
+                        <h3>Top Rated Coworking Spaces</h3>
+                    </div>
+                    <p class="small-text">Highest rated spaces based on tenant satisfaction and comfort.</p>
+                    <div id="topSpacesList" class="recom-list">
+                        <!-- Injected via app.js -->
+                    </div>
+                </div>
+
+                <!-- Top Rated Collaborators -->
+                <div class="recom-column card">
+                    <div class="recom-header">
+                        <span class="icon">⭐</span>
+                        <h3>Top Recommended Collaborators</h3>
+                    </div>
+                    <p class="small-text">Highly rated professionals ready for project partnerships.</p>
+                    <div id="topCollaboratorsList" class="recom-list">
+                        <!-- Injected via app.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 4: OWNER DASHBOARD (Owner Interactions)                  -->
+        <!-- ============================================================= -->
+        <section id="ownerTab" class="tab-content">
+            <div class="section-header">
+                <div>
+                    <h2>Space Owner Dashboard</h2>
+                    <p class="subtitle">List your temporal workspace, manage active leases, and rate tenants.</p>
+                </div>
+            </div>
+
+            <!-- Form: List a New Space -->
+            <div class="card owner-form-card">
+                <h3>List a New Coworking Space</h3>
+                <form id="newSpaceForm" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="newSpaceTitle">Space Title:</label>
+                            <input type="text" id="newSpaceTitle" placeholder="e.g. Midtown Innovation Studio" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newSpaceLocation">Location / Address:</label>
+                            <input type="text" id="newSpaceLocation" placeholder="e.g. 250 Bloor St W" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="newSpacePrice">Price per Day ($ CAD):</label>
+                            <input type="number" id="newSpacePrice" min="5" value="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newSpaceCapacity">Tenant Capacity (Desks):</label>
+                            <input type="number" id="newSpaceCapacity" min="1" value="6" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newSpaceAmenities">Amenities (comma separated):</label>
+                        <input type="text" id="newSpaceAmenities" placeholder="e.g. High-Speed WiFi, Coffee Bar, Ergonomic Chairs, Whiteboard">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newSpaceDesc">Description:</label>
+                        <textarea id="newSpaceDesc" rows="3" placeholder="Describe the workspace, lighting, environment, and vibe..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">List Space for Lease</button>
+                </form>
+            </div>
+
+            <!-- Active Leases for Owner's Spaces -->
+            <div class="card" style="margin-top: 25px;">
+                <h3>Active Tenant Leases & Arrangements</h3>
+                <p class="subtitle">Review tenants who are currently leasing your spaces and rate their stay.</p>
+                <div id="ownerLeasesContainer">
+                    <!-- Injected via app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 5: USER PROFILE (Profiling & Reputation)                 -->
+        <!-- ============================================================= -->
+        <section id="profileTab" class="tab-content">
+            <div class="profile-layout">
+                <!-- Profile Summary Card -->
+                <div class="card profile-card" id="profileDisplayCard">
+                    <!-- Injected via app.js -->
+                </div>
+
+                <!-- Edit Profile Form -->
+                <div class="card profile-edit-card">
+                    <h3>Edit Profile Details</h3>
+                    <form id="editProfileForm" class="form">
+                        <div class="form-group">
+                            <label for="editName">Full Name:</label>
+                            <input type="text" id="editName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editBio">Bio:</label>
+                            <textarea id="editBio" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editSkills">Skills (comma separated):</label>
+                            <input type="text" id="editSkills">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editProjects">Project Interests:</label>
+                            <input type="text" id="editProjects">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editRole">Role:</label>
+                            <select id="editRole">
+                                <option value="tenant">Tenant</option>
+                                <option value="owner">Owner</option>
+                                <option value="both">Both</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================= -->
+    <!-- MODALS FOR LEASING & RATING                                  -->
+    <!-- ============================================================= -->
+
+    <!-- Lease Confirmation Modal -->
+    <div id="leaseModal" class="modal hidden">
+        <div class="modal-content card">
+            <span class="close-btn" onclick="closeModals()">&times;</span>
+            <h3 id="leaseModalTitle">Lease Workspace</h3>
+            <p id="leaseModalDesc" class="subtitle"></p>
+
+            <form id="leaseForm" class="form">
+                <input type="hidden" id="leaseSpaceId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="leaseStartDate">Start Date:</label>
+                        <input type="date" id="leaseStartDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="leaseEndDate">End Date:</label>
+                        <input type="date" id="leaseEndDate" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Confirm Lease & Join Space</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Rate Space Modal -->
+    <div id="rateSpaceModal" class="modal hidden">
+        <div class="modal-content card">
+            <span class="close-btn" onclick="closeModals()">&times;</span>
+            <h3 id="rateSpaceTitle">Rate Coworking Space</h3>
+            <p class="subtitle">Share your experience to help other tenants make informed decisions.</p>
+
+            <form id="rateSpaceForm" class="form">
+                <input type="hidden" id="rateSpaceId">
+                <div class="form-group">
+                    <label for="spaceRatingScore">Rating (1 to 5 Stars):</label>
+                    <select id="spaceRatingScore" required>
+                        <option value="5">⭐⭐⭐⭐⭐ 5 - Outstanding</option>
+                        <option value="4">⭐⭐⭐⭐ 4 - Very Good</option>
+                        <option value="3">⭐⭐⭐ 3 - Good / Average</option>
+                        <option value="2">⭐⭐ 2 - Below Average</option>
+                        <option value="1">⭐ 1 - Poor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="spaceRatingComment">Your Review & Comments:</label>
+                    <textarea id="spaceRatingComment" rows="3" placeholder="How was the workspace, WiFi, seating, and arrangement?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Space Rating</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Rate Tenant / Collaborator Modal -->
+    <div id="rateTenantModal" class="modal hidden">
+        <div class="modal-content card">
+            <span class="close-btn" onclick="closeModals()">&times;</span>
+            <h3 id="rateTenantTitle">Rate Co-Worker</h3>
+            <p class="subtitle">Rate your peer's collaboration, professionalism, and reliability.</p>
+
+            <form id="rateTenantForm" class="form">
+                <input type="hidden" id="rateTenantTargetId">
+                <div class="form-group">
+                    <label for="tenantRatingScore">Rating (1 to 5 Stars):</label>
+                    <select id="tenantRatingScore" required>
+                        <option value="5">⭐⭐⭐⭐⭐ 5 - Excellent Collaborator</option>
+                        <option value="4">⭐⭐⭐⭐ 4 - Very Good</option>
+                        <option value="3">⭐⭐⭐ 3 - Reliable</option>
+                        <option value="2">⭐⭐ 2 - Needs Improvement</option>
+                        <option value="1">⭐ 1 - Unreliable</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tenantRatingComment">Comments / Feedback:</label>
+                    <textarea id="tenantRatingComment" rows="3" placeholder="Share your experience working alongside or collaborating with this person..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Peer Rating</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p><strong>SynergySpace: Working Better Together</strong> &bull; CSC309 Web Programming Project</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
