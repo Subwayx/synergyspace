@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SynergySpace · Coworking in Malaysia</title>
+    <link rel="stylesheet" href="/site.css" />
+    <script defer src="/site.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#explore"
+          ><svg
+            width="34"
+            height="34"
+            viewBox="0 0 36 36"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="5"
+          >
+            <path
+              d="M3 17V8a5 5 0 0 1 5-5h9v14H3Zm16 2h14v9a5 5 0 0 1-5 5h-9ZM3 23h10v10H8a5 5 0 0 1-5-5ZM23 3h5a5 5 0 0 1 5 5v5H23Z"
+            /></svg
+          >SynergySpace</a
+        >
+        <nav></nav>
+        <div id="account"></div>
+      </div>
+    </header>
+    <main class="wrap" id="main">Loading spaces…</main>
+    <dialog>
+      <button
+        class="close"
+        aria-label="Close"
+        onclick="this.parentElement.close()"
+      >
+        ×
+      </button>
+      <div id="content"></div>
+    </dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>
